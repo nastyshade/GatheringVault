@@ -4,7 +4,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 FROM dependencies AS build
-COPY next.config.ts next-env.d.ts tsconfig.json vite.config.ts ./
+COPY next.config.ts tsconfig.json vite.config.ts ./
 COPY .openai/ ./.openai/
 COPY app/ ./app/
 COPY components/ ./components/

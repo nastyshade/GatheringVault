@@ -15,7 +15,7 @@
 
 Organisez vos cartes physiques, suivez leur valeur, construisez vos decks et partagez une vue publique de votre bibliothèque depuis votre propre serveur.
 
-[ℹ️ Présentation](#présentation) · [🖼️ Showcase](#showcase) · [⭐ Fonctionnalités](#fonctionnalités) · [🏗️ Architecture](#architecture) · [⚙️ Installation](#installation) · [🤝 Contribution](#contribution)
+[ℹ️ Présentation](#présentation) · [🖼️ Showcase](#showcase) · [⭐ Fonctionnalités](#fonctionnalités) · [🏗️ Architecture](#architecture) · [⚙️ Installation](#installation) · [🤝 Contribution](#contribution) · [📖 Wiki](https://github.com/nastyshade/GatheringVault/wiki)
 
 <img src="public/readme/tableau-de-bord.jpg" alt="Tableau de bord de GatheringVault avec une bibliothèque de démonstration" width="1000">
 
@@ -151,6 +151,8 @@ Node.js et Python ne sont nécessaires sur l’hôte que pour le développement 
 <a name="installation"></a>
 
 ## ⚙️ Installation
+
+[Installer une version publiée avec les images Docker](docs/distribution.md) ou suivre les étapes ci-dessous pour construire depuis les sources.
 
 ### 📝 1. Préparer la configuration
 

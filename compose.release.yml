@@ -1,0 +1,11 @@
+services:
+  frontend:
+    image: ghcr.io/nastyshade/gatheringvault-frontend:${GV_VERSION:?Définissez GV_VERSION}
+  api:
+    image: ghcr.io/nastyshade/gatheringvault-api:${GV_VERSION:?Définissez GV_VERSION}
+  worker:
+    image: ghcr.io/nastyshade/gatheringvault-api:${GV_VERSION:?Définissez GV_VERSION}
+  scanner:
+    image: ghcr.io/nastyshade/gatheringvault-scanner:${GV_VERSION:?Définissez GV_VERSION}
+  backup:
+    image: ghcr.io/nastyshade/gatheringvault-backup:${GV_VERSION:?Définissez GV_VERSION}

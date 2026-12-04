@@ -9,3 +9,7 @@ La version actuelle est définie dans `package.json`, reprise par le menu avatar
 - Chaque livraison ajoute son entrée en tête de `lib/releases.ts`, avec les ajouts, corrections et limites réelles. Ne pas présenter les fonctionnalités prévues comme déjà disponibles.
 
 Le scanner reste partiel ; les changements de l’historique décrivent les étapes de travail et non une garantie que tous les essais intermédiaires étaient pleinement opérationnels.
+
+## Publication sur GitHub
+
+Créer un tag annoté `vX.Y.Z` sur un commit validé, en utilisant le numéro de `package.json`. Le workflow `Publication` relance les vérifications, construit les images Docker et crée la release. Les packages sont privés lors de leur première création dans GitHub Packages. Un administrateur doit rendre les quatre packages publics pour permettre l’installation sans compte GitHub.
