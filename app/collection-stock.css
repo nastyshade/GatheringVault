@@ -1,0 +1,11 @@
+.head-actions .scoped-export>button{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.2}
+.head-actions .scoped-export>button svg{display:block;flex:0 0 18px;width:18px;height:18px}
+.collection-stock{display:block;margin-top:6px}
+.collection-stock .stock-link{display:inline-flex;align-items:center;background:none;color:var(--accent,#df8872);border:0;padding:4px 0;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+.stock-dialog .stock-decks{display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
+.stock-decks li{display:flex;justify-content:space-between;gap:16px;padding:12px;border:1px solid var(--border,#55413e);border-radius:10px}
+.stock-decks a{color:inherit;text-decoration:underline}
+.deck-stock-import{display:grid;gap:12px;margin:20px 0;padding:16px;border:1px solid var(--border,#55413e);border-radius:12px}
+.deck-stock-import label{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.deck-stock-import select,.stock-dialog select{width:100%;min-height:44px;padding:10px;border:1px solid var(--border,#55413e);border-radius:8px;background:var(--background,#21191a);color:inherit}
+.deck-stock-import input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent,#d7553d)}

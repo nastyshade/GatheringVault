@@ -1,0 +1,63 @@
+services:
+  frontend:
+    build: .
+    ports: ["7642:3000"]
+    environment: [API_URL=http://api:8000]
+    depends_on: [api]
+    restart: unless-stopped
+  api:
+    build: ./server
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      APP_SECRET: ${APP_SECRET}
+      DATABASE_SLOW_QUERY_MS: ${DATABASE_SLOW_QUERY_MS:-0}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    volumes: [maintenance_control:/maintenance-control]
+    depends_on: {db: {condition: service_healthy}}
+    restart: unless-stopped
+  worker:
+    build: ./server
+    command: python -m app.worker
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/0
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+    depends_on: [db, redis]
+    volumes: [scryfall_cache:/data/scryfall, maintenance_control:/maintenance-control]
+    restart: unless-stopped
+  scanner:
+    build: ./scanner
+    environment: [API_URL=http://api:8000]
+    expose: ["8100"]
+    restart: unless-stopped
+  backup:
+    build:
+      context: .
+      dockerfile: maintenance/Dockerfile
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+    volumes:
+      - maintenance_control:/maintenance-control
+      - ./backups:/backups
+    depends_on: {db: {condition: service_healthy}}
+    restart: unless-stopped
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U ${POSTGRES_USER}"], interval: 5s, timeout: 5s, retries: 10}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:55432:5432"
+  redis:
+    image: redis:7-alpine
+    volumes: [redis_data:/data]
+    restart: unless-stopped
+volumes: {postgres_data: {}, redis_data: {}, scryfall_cache: {}, maintenance_control: {}}

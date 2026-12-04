@@ -1,0 +1,24 @@
+.settings-page,.transfer-layout{width:100%;min-width:0}
+.settings-page .settings-profile{width:100%;max-width:none;gap:24px;padding:24px}
+.settings-page>.account-upload,.settings-page>.sharing-settings,.settings-page>.maintenance-settings{width:100%;max-width:none}
+.settings-page .account-upload,.settings-page .sharing-settings{background:var(--theme-panel);padding:24px;border-radius:14px}
+.settings-page .profile-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.settings-page .profile-theme-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.settings-page .profile-theme-grid>button,.settings-page .language-choice>button{width:100%;min-width:0}
+.settings-page .profile-theme-grid b,.settings-page .language-choice span{font-size:calc(14px * var(--text-scale,1))}
+.settings-page .profile-fields input{width:100%;min-width:0}
+.settings-page .language-settings{padding:20px 0}
+.settings-page .profile-actions{padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.settings-page .advanced-preferences{gap:24px}
+.settings-page .maintenance-grid{gap:24px}
+.settings-page .maintenance-grid article,.settings-page .diagnostic-panel,.settings-page .password-panel,.settings-page .settings-danger{padding:24px;border-radius:14px}
+.transfer-layout .transfer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.transfer-layout .transfer-grid>article,.transfer-layout .transfer-grid>.deck-text-import{min-width:0;margin:0;padding:24px;background:var(--theme-panel);border:1px solid var(--line);border-radius:14px}
+.transfer-layout .transfer-grid>.export-card{grid-column:1/-1}
+.transfer-layout .transfer-grid h3{font:calc(24px * var(--text-scale,1)) Georgia,serif;margin:12px 0}
+.transfer-layout .transfer-grid p{font-size:calc(16px * var(--text-scale,1));line-height:1.6}
+.transfer-layout .transfer-grid input[type=file]{width:100%;min-width:0}
+.transfer-layout .transfer-grid .import-preview{grid-template-columns:repeat(2,minmax(0,1fr))}
+.transfer-layout .transfer-grid .primary{align-items:center;justify-content:center;gap:8px;min-height:44px;white-space:normal}
+@media(max-width:900px){.transfer-layout .transfer-grid{grid-template-columns:1fr}.settings-page .advanced-preferences{grid-template-columns:1fr}}
+@media(max-width:600px){.settings-page .settings-profile,.settings-page .account-upload,.settings-page .sharing-settings,.settings-page .maintenance-grid article,.settings-page .diagnostic-panel,.settings-page .password-panel,.settings-page .settings-danger,.transfer-layout .transfer-grid>article,.transfer-layout .transfer-grid>.deck-text-import{padding:18px}.settings-page .profile-fields{grid-template-columns:1fr}.settings-page .profile-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-page .profile-theme-grid>button{grid-template-columns:1fr}.settings-page .profile-theme-grid>button>img{margin:auto}}

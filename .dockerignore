@@ -1,0 +1,17 @@
+node_modules
+dist
+.next
+.vinext
+.wrangler
+*.tsbuildinfo
+.git
+.env
+.env.*
+!.env.example
+backups
+*.dump
+**/__pycache__
+.codex-remote-attachments
+gv-last-card.jpg
+gv-last-title.jpg
+**/.pytest_cache

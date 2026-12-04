@@ -1,0 +1,40 @@
+/* A stationary binding; only the cover pivots around its left edge. */
+.collection-showcase .collection-cover-card{--book-width:160px;--book-height:230px;position:relative;perspective:1000px;perspective-origin:50% 38%}
+.collection-showcase .collection-cover-card::before{left:calc(50% - var(--book-width)/2 + 8px);right:auto;top:14px;width:calc(var(--book-width) - 8px);height:calc(var(--book-height) - 7px);border-radius:2px 6px 6px 2px}
+.collection-showcase .collection-cover-card::after{content:"";position:absolute;left:calc(50% - var(--book-width)/2 - 8px);top:10px;width:12px;height:var(--book-height);border-radius:4px 0 0 4px;background:linear-gradient(90deg,#0008,var(--space-color),#0005);z-index:3;pointer-events:none}
+.collection-showcase .collection-cover-visual{width:var(--book-width);height:var(--book-height);min-height:var(--book-height);border-width:4px;border-radius:2px 7px 7px 2px;transform-origin:0 50%;transform:rotateY(0);transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s}
+.collection-showcase .collection-cover-visual::before{display:none}
+.collection-showcase .collection-cover-card:hover,.collection-showcase .collection-cover-entry:focus-within .collection-cover-card{transform:none!important;border-color:var(--theme-primary);box-shadow:0 0 21px color-mix(in srgb,var(--theme-primary) 40%,transparent),0 12px 25px #0006}
+.collection-showcase .collection-cover-card:hover .collection-cover-visual{transform:none}
+@media(hover:hover) and (pointer:fine){
+ .collection-showcase .collection-cover-card:hover .collection-cover-visual{transform:rotateY(-52deg);box-shadow:20px 8px 20px #0007}
+}
+.collection-showcase .collection-cover-card:focus-visible .collection-cover-visual{transform:rotateY(-52deg)}
+.collection-showcase .collection-cover-card:focus-visible{outline:2px solid var(--theme-primary);outline-offset:5px}
+/* Keep the product intact instead of adding a detached synthetic lid. */
+.real-decks .deckbox-tile{position:relative;padding:18px 12px 14px!important;background:linear-gradient(155deg,var(--theme-panel),var(--theme-deep));border:1px solid var(--line);transition:box-shadow .3s,border-color .3s}
+.real-decks .deckbox-product{width:176px;height:232px;transform:none;transform-origin:50% 85%;transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .45s}
+.real-decks .deckbox-shell{object-fit:contain;filter:drop-shadow(0 12px 8px #0006)}
+.real-decks .deckbox-print{opacity:1;mix-blend-mode:normal;filter:saturate(.95);border-radius:2px}
+.real-decks .deckbox-tile:hover{transform:none!important;border-color:var(--theme-primary)}
+.real-decks .deckbox-tile:hover .deckbox-product{transform:none;filter:none}
+@media(hover:hover) and (pointer:fine){
+ .real-decks .deckbox-tile:hover .deckbox-product{transform:translateY(-6px) rotateY(-9deg) rotateX(3deg);filter:drop-shadow(0 8px 10px var(--theme-glow))}
+}
+.real-decks .deckbox-info{width:100%;margin:0;padding:10px 0 0;min-height:105px}
+.real-decks .deckbox-info h3{overflow-wrap:anywhere}
+.real-decks .deckbox-info small{color:var(--muted)}
+.scanner-beta{grid-column:1/-1;flex-basis:100%;padding:14px 18px;border:1px solid color-mix(in srgb,var(--theme-primary) 50%,var(--line));border-left:4px solid var(--theme-primary);border-radius:10px;background:var(--theme-soft);color:var(--ink);margin:0 0 12px}
+.scanner-beta b{font-size:1rem}.scanner-beta p{margin:5px 0 0;font-size:.925rem;line-height:1.55}
+.scanner.real-scanner{grid-template-rows:auto 65px minmax(440px,1fr)}
+.real-decks .deckbox-tile:focus-visible{outline:2px solid var(--theme-primary);outline-offset:5px}
+.real-decks .deckbox-tile:focus-visible .deckbox-product{transform:translateY(-6px) rotateY(-9deg)}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ .collection-showcase .collection-cover-card{--book-width:137px;--book-height:198px}
+ .real-decks .deckbox-product{width:150px;height:198px}
+}
+@media(prefers-reduced-motion:reduce){
+ .collection-showcase .collection-cover-visual,.real-decks .deckbox-product{transition:none!important}
+ .collection-showcase .collection-cover-card:hover .collection-cover-visual,.collection-showcase .collection-cover-card:focus-visible .collection-cover-visual,.real-decks .deckbox-tile:hover .deckbox-product,.real-decks .deckbox-tile:focus-visible .deckbox-product{transform:none!important}
+}

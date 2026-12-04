@@ -1,0 +1,6 @@
+[data-slot="toast-viewport"]{z-index:200;bottom:max(20px,env(safe-area-inset-bottom));max-width:min(400px,calc(100vw - 32px))}
+[data-slot="toast"]{background:var(--theme-panel);color:var(--ink);border-color:var(--line);box-shadow:0 12px 35px #0006}
+[data-slot="toast-title"]{font-size:1rem;line-height:1.4}
+[data-slot="toast-description"]{color:var(--muted);font-size:.9rem}
+[data-slot="toast-close"]{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){[data-slot="toast"]{transition:none!important}}
