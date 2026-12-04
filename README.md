@@ -2,7 +2,9 @@
 
 <img src="public/mascot.png" alt="Mascotte de GatheringVault" width="180">
 
-# GatheringVault
+<a name="gatheringvault"></a>
+
+# 🔮 GatheringVault
 
 **Gestionnaire auto-hébergé de collections et de decks Magic: The Gathering**
 
@@ -13,13 +15,20 @@
 
 Organisez vos cartes physiques, suivez leur valeur, construisez vos decks et partagez une vue publique de votre bibliothèque depuis votre propre serveur.
 
+[ℹ️ Présentation](#présentation) · [🖼️ Showcase](#showcase) · [⭐ Fonctionnalités](#fonctionnalités) · [🏗️ Architecture](#architecture) · [⚙️ Installation](#installation) · [🤝 Contribution](#contribution)
+
+<img src="public/readme/tableau-de-bord.jpg" alt="Tableau de bord de GatheringVault avec une bibliothèque de démonstration" width="1000">
+
 </div>
 
 ---
 
-## Sommaire
+<a name="sommaire"></a>
+
+## 🧭 Sommaire
 
 - [Présentation](#présentation)
+- [Showcase](#showcase)
 - [Fonctionnalités](#fonctionnalités)
 - [Architecture](#architecture)
 - [Prérequis](#prérequis)
@@ -37,15 +46,33 @@ Organisez vos cartes physiques, suivez leur valeur, construisez vos decks et par
 - [Contribution](#contribution)
 - [Mentions](#mentions)
 
-## Présentation
+<a name="présentation"></a>
+
+## ℹ️ Présentation
 
 GatheringVault est une application web personnelle conçue pour inventorier une collection physique de cartes Magic: The Gathering. Elle associe un catalogue Scryfall commun à un inventaire privé par utilisateur, tout en conservant les informations propres à chaque exemplaire : édition, langue, finition, état, prix manuel et emplacement.
 
 L’application est pensée pour être déployée avec Docker Compose sur un serveur personnel. Toutes les données persistantes restent sous le contrôle de l’administrateur de l’instance.
 
-## Fonctionnalités
+<a name="showcase"></a>
 
-### Collections
+## 🖼️ Showcase
+
+Captures de GatheringVault avec des données de démonstration.
+
+### 🗂️ Les collections
+
+<img src="public/readme/collections.jpg" alt="Les collections de démonstration présentées sous forme de classeurs" width="1000">
+
+### 🃏 Les decks
+
+<img src="public/readme/decks.jpg" alt="Les decks de démonstration présentés dans leurs deckboxes personnalisées" width="1000">
+
+<a name="fonctionnalités"></a>
+
+## ⭐ Fonctionnalités
+
+### 🗂️ Collections
 
 - Collections personnalisées avec nom, description, couleur et image de couverture.
 - Vue globale **Toutes les cartes** réunissant l’ensemble des collections.
@@ -57,7 +84,7 @@ L’application est pensée pour être déployée avec Docker Compose sur un ser
 - Sélection multiple, modification et déplacement groupés.
 - Suppression confirmée d’une collection, y compris lorsqu’elle n’est pas vide.
 
-### Decks
+### 🃏 Decks
 
 - Decks illustrés avec vues par sections, liste ou classeur.
 - Courbe de mana empilée par couleur ou type de carte.
@@ -68,7 +95,7 @@ L’application est pensée pour être déployée avec Docker Compose sur un ser
 - Traçabilité de la collection actuelle de chaque exemplaire utilisé dans un deck.
 - Signalement visuel des cartes devenues absentes d’une collection sans les retirer du deck.
 
-### Catalogue et extensions
+### 📚 Catalogue et extensions
 
 - Catalogue Magic alimenté par les données Scryfall.
 - Bibliothèque des extensions avec progression des cartes possédées.
@@ -76,7 +103,7 @@ L’application est pensée pour être déployée avec Docker Compose sur un ser
 - Noms d’extensions français lorsqu’une traduction est disponible.
 - Fiches détaillées, symboles de mana, légalité et informations d’impression.
 
-### Comptes et partage
+### 👥 Comptes et partage
 
 - Instance multi-utilisateur sur invitation administrateur.
 - Collections, decks, préférences et exports isolés par propriétaire.
@@ -85,7 +112,7 @@ L’application est pensée pour être déployée avec Docker Compose sur un ser
 - Choix du thème, de la langue des cartes, de la taille du texte et de la vue par défaut.
 - Avatar personnalisé et changement de mot de passe.
 
-### Exploitation
+### 🛠️ Exploitation
 
 - Tableau de bord avec quantités, valeur estimée et derniers ajouts.
 - Actualisation Scryfall automatique ou manuelle avec suivi de progression.
@@ -93,7 +120,9 @@ L’application est pensée pour être déployée avec Docker Compose sur un ser
 - Sauvegardes PostgreSQL automatiques et déclenchement manuel.
 - Journal des versions intégré à l’application.
 
-## Architecture
+<a name="architecture"></a>
+
+## 🏗️ Architecture
 
 | Service | Rôle | Exposition |
 |---|---|---|
@@ -107,7 +136,9 @@ L’application est pensée pour être déployée avec Docker Compose sur un ser
 
 Les données sont conservées dans des volumes Docker nommés. Les dumps PostgreSQL sont écrits dans le dossier local `backups/`.
 
-## Prérequis
+<a name="prérequis"></a>
+
+## 📋 Prérequis
 
 - Docker Engine avec le plugin Docker Compose.
 - Une machine Linux ou un NAS capable d’exécuter les conteneurs du projet.
@@ -117,9 +148,11 @@ Les données sont conservées dans des volumes Docker nommés. Les dumps Postgre
 
 Node.js et Python ne sont nécessaires sur l’hôte que pour le développement ou l’exécution locale des tests.
 
-## Installation
+<a name="installation"></a>
 
-### 1. Préparer la configuration
+## ⚙️ Installation
+
+### 📝 1. Préparer la configuration
 
 Depuis la racine du projet :
 
@@ -146,13 +179,13 @@ openssl rand -hex 32
 
 > Ne publiez jamais votre fichier `.env`. Conservez également une copie sûre de ses secrets.
 
-### 2. Construire et démarrer les services
+### 🐳 2. Construire et démarrer les services
 
 ```bash
 docker compose up -d --build
 ```
 
-### 3. Vérifier le démarrage
+### 🚦 3. Vérifier le démarrage
 
 ```bash
 docker compose ps
@@ -163,7 +196,9 @@ L’interface est alors disponible sur `http://adresse-du-serveur:7642`.
 
 Pour un accès distant, placez ce port derrière un proxy inverse HTTPS. N’exposez pas directement PostgreSQL, Redis, l’API ou le scanner sur Internet.
 
-## Premiers pas
+<a name="premiers-pas"></a>
+
+## 🚀 Premiers pas
 
 1. Sur une base neuve, lancez `docker compose exec api python -m scripts.seed`.
 2. Connectez-vous avec le compte administrateur défini dans `.env`.
@@ -175,11 +210,13 @@ Pour un accès distant, placez ce port derrière un proxy inverse HTTPS. N’exp
 
 Pour inviter d’autres personnes, générez un lien depuis l’administration en choisissant sa durée et le nombre de comptes qu’il permet de créer. Chaque compte possède son propre coffre privé.
 
-## Imports et exports
+<a name="imports-et-exports"></a>
+
+## 🔄 Imports et exports
 
 L’aperçu enregistre un brouillon privé par type d’import. Retrouvez-le dans **Imports & exports** après une coupure, y compris depuis un autre appareil connecté au même coffre. Le fichier reste dans le brouillon jusqu’à sa confirmation, son abandon ou son remplacement. Après confirmation, GatheringVault conserve le résultat et retire le fichier. Une confirmation répétée du même brouillon affiche ce résultat.
 
-### Import ManaBox
+### 📥 Import ManaBox
 
 L’import de collection accepte les exports CSV ManaBox. Il permet notamment de :
 
@@ -190,17 +227,19 @@ L’import de collection accepte les exports CSV ManaBox. Il permet notamment de
 
 Un flux pratique consiste à importer un scan ManaBox dans une collection de transit, affecter toute cette collection à un deck, puis déplacer les cartes vers leurs collections définitives à l’aide des filtres et de la sélection multiple.
 
-### Listes de decks externes
+### 📄 Listes de decks externes
 
 L’import de listes de decks accepte les fichiers MTGO `.dek`, les listes `.txt` ou `.dec` et les CSV de deck. Il prend en compte l’édition, le numéro, la langue ou la finition quand le fichier les fournit. L’aperçu détaille les exemplaires proposés. La validation réserve les disponibles et affiche les manquants séparément. Les sections de la liste sont réunies dans le deck, sauf les suggestions. Le [guide des imports](docs/deck-stock.md) indique les formats à choisir et les champs reconnus.
 
-### Exports
+### 📤 Exports
 
 GatheringVault propose l’export global de l’inventaire, d’une collection ou d’un deck. Les fichiers CSV sont protégés contre l’interprétation accidentelle de formules par les tableurs.
 
 Un export CSV ne remplace pas une sauvegarde complète de la base.
 
-## Catalogue et prix
+<a name="catalogue-et-prix"></a>
+
+## 💶 Catalogue et prix
 
 Le worker actualise automatiquement le catalogue complet et les prix Scryfall à partir de **03 h UTC**. Une actualisation manuelle peut être lancée depuis l’administration.
 
@@ -214,7 +253,9 @@ Les prix Scryfall sont des estimations issues du catalogue importé, pas des cot
 
 Chaque actualisation réussie enregistre un relevé de la valeur globale, de chaque collection et des cotations des impressions possédées ou souhaitées. Les séries distinguent les prix Scryfall normal et foil des valeurs calculées à partir des prix manuels appliqués. Les relevés commencent au premier import réussi après la mise à jour.
 
-## Sauvegardes
+<a name="sauvegardes"></a>
+
+## 💾 Sauvegardes
 
 Le service `backup` crée un dump PostgreSQL complet au démarrage puis quotidiennement. Les sauvegardes automatiques de plus de 14 jours sont supprimées uniquement après une nouvelle sauvegarde réussie.
 
@@ -228,7 +269,9 @@ Les dumps se trouvent dans `./backups`. Copiez-les régulièrement sur un autre 
 
 > Les sauvegardes ne sont pas chiffrées. Protégez leur répertoire et ne les publiez jamais dans le dépôt.
 
-## Mise à jour
+<a name="mise-à-jour"></a>
+
+## 🔧 Mise à jour
 
 Avant toute mise à jour importante, déclenchez une sauvegarde et attendez sa réussite.
 
@@ -249,9 +292,11 @@ Docker réutilise la couche des dépendances tant que `package.json` et `package
 
 > N’utilisez pas `docker compose down -v` pour une mise à jour : l’option `-v` supprime les volumes persistants et peut entraîner une perte de données.
 
-## Tests
+<a name="tests"></a>
 
-### Interface
+## 🧪 Tests
+
+### 🖥️ Interface
 
 ```bash
 node --test tests/*.test.cjs
@@ -259,7 +304,7 @@ npm run typecheck
 npm run build
 ```
 
-### API dans Docker
+### 🐍 API dans Docker
 
 ```bash
 docker compose run --rm --no-deps \
@@ -269,7 +314,9 @@ docker compose run --rm --no-deps \
 
 Les tests utilisent une base temporaire et ne remplacent pas une validation de sauvegarde/restauration sur PostgreSQL.
 
-## Sécurité et partage
+<a name="sécurité-et-partage"></a>
+
+## 🔒 Sécurité et partage
 
 - Utilisez HTTPS dès que l’application sort du réseau local.
 - Choisissez des secrets différents et robustes pour PostgreSQL, l’administrateur et `APP_SECRET`.
@@ -279,7 +326,9 @@ Les tests utilisent une base temporaire et ne remplacent pas une validation de s
 - Les notes privées, données d’achat et sources d’import ne sont pas exposées sur les pages publiques.
 - L’administrateur gère l’instance et les invitations, sans interface d’accès aux bibliothèques privées des autres comptes.
 
-## Documentation
+<a name="documentation"></a>
+
+## 📖 Documentation
 
 - [Maintenance, sauvegardes et catalogue](MAINTENANCE.md)
 - [Comptes, invitations et partage](MULTIUSER.md)
@@ -289,14 +338,18 @@ Les tests utilisent une base temporaire et ne remplacent pas une validation de s
 - [Migrations et validation PostgreSQL](docs/migrations.md)
 - [Historique intégré des versions](lib/releases.ts)
 
-## Limites connues
+<a name="limites-connues"></a>
+
+## ⚠️ Limites connues
 
 - Le scanner par caméra/OCR reste expérimental. Pour une saisie importante, le scan ManaBox suivi d’un import CSV est recommandé.
 - La PWA ne propose pas de fonctionnement hors ligne complet.
 - GatheringVault ne valide pas automatiquement toutes les règles de construction propres aux formats Magic.
 - Les prix ne constituent ni une offre d’achat, ni une estimation professionnelle.
 
-## Contribution
+<a name="contribution"></a>
+
+## 🤝 Contribution
 
 Les contributions sont les bienvenues : correction de bugs, amélioration de l’interface, documentation ou tests.
 
@@ -308,7 +361,9 @@ Les contributions sont les bienvenues : correction de bugs, amélioration de l�
 
 Avant de proposer un changement de modèle de données, prévoyez une migration compatible avec les installations existantes et sans suppression implicite d’inventaire.
 
-## Mentions
+<a name="mentions"></a>
+
+## ⚖️ Mentions
 
 GatheringVault est un projet indépendant et non affilié à Wizards of the Coast.
 
