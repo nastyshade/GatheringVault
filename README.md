@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/mascot.png" alt="Mascotte de GatheringVault" width="180">
+<img src="./public/mascot.png?raw=true" alt="Mascotte de GatheringVault" width="180">
 
 # GatheringVault
 
