@@ -12,11 +12,17 @@ cd GatheringVault
 cp .env.example .env
 ```
 
-Dans `.env`, renseignez `POSTGRES_PASSWORD`, `APP_SECRET` et `ADMIN_PASSWORD`, puis ajoutez `GV_VERSION=1.11.6`. Le guide d’[installation](../README.md#installation) détaille les variables et le premier démarrage.
+Dans `.env`, renseignez `POSTGRES_PASSWORD`, `APP_SECRET` et `ADMIN_PASSWORD`, puis ajoutez `GV_VERSION=1.11.6`. Le guide d’[installation](../README.md#installation) détaille les variables et le premier démarrage. Pour le mot de passe PostgreSQL, une chaîne hexadécimale générée avec `openssl rand -hex 24` évite les caractères réservés dans l’URL de connexion.
 
 ```bash
 docker compose -f docker-compose.yml -f compose.release.yml pull
 docker compose -f docker-compose.yml -f compose.release.yml up -d --no-build
+```
+
+Sur une base neuve, initialisez le compte administrateur après le démarrage.
+
+```bash
+docker compose -f docker-compose.yml -f compose.release.yml exec api python -m scripts.seed
 ```
 
 Ouvrez l’interface sur le port 7642 et connectez-vous avec le compte administrateur configuré. Le premier import du catalogue peut prendre du temps. Le scanner est encore en bêta.
