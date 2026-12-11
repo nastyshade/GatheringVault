@@ -14,7 +14,8 @@ type CardDetail = {
   artist?: string; released_at?: string; power?: string; toughness?: string; loyalty?: string; scryfall_uri?: string;
   price_eur?: string; price_eur_foil?: string; legalities?: Record<string, string>;
   card_faces?: { name?: string; mana_cost?: string; oracle_text?: string }[];
-  owned?: { id: string; space: string; quantity: number; set_code: string; collector_number: string; lang: string; finish: string; condition: string }[];
+  decks?: { id: string; name: string; quantity: number; set_code: string; collector_number: string }[];
+  owned?: { id: string; space: string; space_id: string; quantity: number; set_code: string; collector_number: string; lang: string; finish: string; condition: string }[];
 };
 const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
 
@@ -57,8 +58,11 @@ export function MarketCardDialog({ card, language, onClose }: { card: MarketCard
           </section>
           <dl>{metadata.filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           {detail?.owned?.length ? <section><h4>Mes éditions et exemplaires</h4><ul className="collection-tool-results">
-            {detail.owned.map((item) => <li key={item.id}><span>{item.space} · {item.set_code} n° {item.collector_number} · {item.lang.toUpperCase()} · {finishLabels[item.finish] ?? item.finish} · {conditionLabels[item.condition] ?? item.condition}</span><strong>×{item.quantity}</strong></li>)}
+            {detail.owned.map((item) => <li key={item.id}><span><a href={`/collections/${item.space_id}`}>{item.space}</a> · {item.set_code} n° {item.collector_number} · {item.lang.toUpperCase()} · {finishLabels[item.finish] ?? item.finish} · {conditionLabels[item.condition] ?? item.condition}</span><strong>×{item.quantity}</strong></li>)}
           </ul></section> : null}
+          {!!detail?.decks?.length && <section><h4>Mes decks</h4><ul className="collection-tool-results">
+            {detail.decks.map((item, index) => <li key={item.id + '-' + index}><span><a href={`/decks/${item.id}`}>{item.name}</a> · {item.set_code} nº {item.collector_number}</span><strong>×{item.quantity}</strong></li>)}
+          </ul></section>}
           {detail?.legalities && <details><summary>Légalité par format</summary><dl>{Object.entries(detail.legalities).map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></details>}
           <PriceHistory title="Historique des prix Scryfall" url={`/api/history/price/${card.id}`} market />
           {detail?.scryfall_uri && <a className="dialog-secondary" href={detail.scryfall_uri} target="_blank" rel="noreferrer"><ExternalLink /> Voir sur Scryfall</a>}

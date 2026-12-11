@@ -28,6 +28,11 @@ def csv_response(name, headers, rows):
     return Response("\ufeff" + output.getvalue(), media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": "attachment; filename=\"gatheringvault-export.csv\"; filename*=UTF-8''" + quote(filename), "Cache-Control":"no-store"})
 
+def export_added_at(line):
+    added_at = line.source_added_at or line.created_at
+    return added_at.isoformat() if added_at else ""
+
+
 @router.get("/collections/{space_id}.csv")
 def collection_export(space_id: UUID, db: Session = Depends(get_db)):
     space = db.get(StorageSpace, space_id)
@@ -35,9 +40,9 @@ def collection_export(space_id: UUID, db: Session = Depends(get_db)):
     rows = db.execute(select(InventoryLine,CardPrinting).join(CardPrinting,InventoryLine.printing_id==CardPrinting.scryfall_id)
         .where(InventoryLine.space_id==space_id).order_by(CardPrinting.name,InventoryLine.id)).all()
     return csv_response("collection-"+space.name,
-        ["scryfall_id","nom","nom_anglais","extension","numero","langue","finition","etat","quantite","collection","prix_manuel_eur","misprint","alteree"],
+        ["scryfall_id","nom","nom_anglais","extension","numero","langue","finition","etat","quantite","collection","prix_manuel_eur","misprint","alteree","rarete","date_ajout"],
         ([card.scryfall_id,card.printed_name or card.name,card.name,card.set_code,card.collector_number,
-          line.lang,line.finish,line.condition,line.quantity,space.name,line.manual_price,line.misprint,line.altered] for line,card in rows))
+          line.lang,line.finish,line.condition,line.quantity,space.name,line.manual_price,line.misprint,line.altered,card.rarity,export_added_at(line)] for line,card in rows))
 
 @router.get("/decks/{deck_id}.csv")
 def deck_export(deck_id: UUID, db: Session = Depends(get_db)):

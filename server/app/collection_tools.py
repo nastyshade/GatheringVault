@@ -58,14 +58,14 @@ def wishlist(user_id: str = Depends(require_user), db: Session = Depends(get_db)
 
 
 @router.put("/wishlist/{printing_id}")
-def save_wish(
+async def save_wish(
     printing_id: UUID, body: QuantityIn,
     user_id: str = Depends(require_user), db: Session = Depends(get_db),
 ):
     owner = UUID(user_id)
+    from .search_page import ensure_catalog_printing
+    await ensure_catalog_printing(db, printing_id)
     db.scalar(select(User.id).where(User.id == owner).with_for_update())
-    if not db.get(CardPrinting, printing_id):
-        raise HTTPException(404, "Impression introuvable")
     entry = db.get(WishlistEntry, (owner, printing_id))
     if entry:
         entry.quantity = body.quantity

@@ -20,6 +20,21 @@ assert.equal(APP_VERSION, metadata.version);
 assert.equal(releases[0]?.version, APP_VERSION, 'Ajoutez la nouvelle version en tête de lib/releases.ts.');
 assert.equal(new Set(releases.map(({ version }) => version)).size, releases.length, 'Version dupliquée dans le journal.');
 
+// Distinct names for minor versions, stable names for their patches.
+const minorTitles = new Map();
+for (const { version, title, retrospective } of releases) {
+  const [major, minor] = version.split('.').map(Number);
+  if (retrospective || major < 1 || (major === 1 && minor < 9)) continue;
+  const family = major + '.' + minor;
+  assert.ok(title.trim(), 'Nom de version manquant pour ' + version);
+  if (minorTitles.has(family)) {
+    assert.equal(title, minorTitles.get(family), 'Les correctifs de ' + family + ' doivent conserver le même nom.');
+  } else {
+    assert.ok(![...minorTitles.values()].includes(title), 'Choisissez un nom distinct pour ' + family + '.');
+    minorTitles.set(family, title);
+  }
+}
+
 const readme = read('README.md');
 const badge = /\[!\[Version\]\(https:\/\/img\.shields\.io\/badge\/version-[\d.]+-d7553d\?style=for-the-badge\)\]\(lib\/releases\.ts\)/;
 assert.match(readme, badge, 'Badge de version introuvable dans le README.');

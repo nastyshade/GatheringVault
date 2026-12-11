@@ -2,10 +2,11 @@ import re
 from decimal import Decimal
 
 from fastapi import HTTPException
-from sqlalchemy import String, cast, func, or_, select
+from sqlalchemy import String, and_, cast, func, or_, select
 from sqlalchemy.orm import aliased
 
 from .models import CardPrinting, Deck, DeckCard, InventoryLine
+from .search_type_names import english_type
 
 FILTER = re.compile(r'(?:^|\s)(type|color|set|price|lang|deck|text|absent):(?:"([^"]+)"|(\S+))', re.I)
 CARD_TYPES = {
@@ -27,11 +28,12 @@ def contains(column, value):
 
 def card_name_condition(name):
     translated = aliased(CardPrinting)
-    translated_oracles = select(translated.oracle_id).where(
-        translated.oracle_id.is_not(None), contains(translated.printed_name, name),
-    )
+    translated_match = select(translated.scryfall_id).where(
+        translated.oracle_id == CardPrinting.oracle_id,
+        contains(translated.printed_name, name),
+    ).correlate(CardPrinting).exists()
     return or_(contains(CardPrinting.name, name), contains(CardPrinting.printed_name, name),
-               CardPrinting.oracle_id.in_(translated_oracles))
+               translated_match)
 
 
 def search_conditions(query, scope):
@@ -39,7 +41,7 @@ def search_conditions(query, scope):
     for match in FILTER.finditer(query):
         key, value = match[1].lower(), (match[2] or match[3]).strip().lower()
         if key == "type":
-            terms.append(contains(CardPrinting.type_line, CARD_TYPES.get(value, value)))
+            terms.append(and_(*(contains(CardPrinting.type_line, word) for word in english_type(value).split())))
         elif key == "color":
             colors = cast(CardPrinting.colors, String)
             if value in {"colorless", "incolore", "c"}:

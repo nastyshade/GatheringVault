@@ -4,8 +4,59 @@ export const APP_VERSION = metadata.version;
 export const RELEASE_CYCLE = 'Le Pacte de Clairforge';
 export const releases = [
   {
+    version: '1.12.3',
+    title: 'Les Sentiers d’Orélys',
+    retrospective: false,
+    changes: [
+      'La recherche propose un accès direct aux pages, des tris et une fenêtre d’ajout à une collection ou à la liste de souhaits.',
+      'Le formulaire est aligné et le guide de syntaxe présente les exemples dans des fiches dépliables.',
+    ],
+  },
+  {
+    version: '1.12.2',
+    title: 'Les Sentiers d’Orélys',
+    retrospective: false,
+    changes: [
+      'La recherche affiche le nombre total de résultats et de pages, et déplace les emplacements et decks dans les fiches.',
+      'Le mode local se nomme Collection. Une page dédiée explique la syntaxe depuis le label du champ de recherche.',
+    ],
+  },
+  {
+    version: '1.12.1',
+    title: 'Les Sentiers d’Orélys',
+    retrospective: false,
+    changes: [
+      'Les types et sous-types courants sont reconnus en français dans les recherches locales et Scryfall, notamment ondin, elfe et sorcier.',
+    ],
+  },
+  {
+    version: '1.12.0',
+    title: 'Les Sentiers d’Orélys',
+    retrospective: false,
+    changes: [
+      'Une page dédiée réunit la recherche dans les collections et decks, le moteur Scryfall et un formulaire avancé.',
+      'Les résultats Scryfall indiquent les cartes possédées et permettent un ajout fiable depuis une adresse locale en HTTP.',
+    ],
+  },
+  {
+    version: '1.11.8',
+    title: 'Les Trésors de Lumerive',
+    retrospective: false,
+    changes: [
+      'Les exports CSV de collection et d’inventaire incluent la rareté et la date d’ajout, en privilégiant la date d’origine importée.',
+    ],
+  },
+  {
+    version: '1.11.7',
+    title: 'Les Trésors de Lumerive',
+    retrospective: false,
+    changes: [
+      'Les finitions et les états des cartes sont présentés dans deux graphiques interactifs distincts sur la page Statistiques.',
+    ],
+  },
+  {
     version: '1.11.6',
-    title: 'Les Archives en détail',
+    title: 'Les Trésors de Lumerive',
     retrospective: false,
     changes: [
       'Le classement des cartes les plus chères affiche le total des prix unitaires du top 10.',
@@ -13,7 +64,7 @@ export const releases = [
   },
   {
     version: '1.11.5',
-    title: 'Les Archives en détail',
+    title: 'Les Trésors de Lumerive',
     retrospective: false,
     changes: [
       'L’actualisation Scryfall complète par lots les cotes manquantes des cartes possédées.',
@@ -21,7 +72,7 @@ export const releases = [
   },
   {
     version: '1.11.4',
-    title: 'Les Archives en détail',
+    title: 'Les Trésors de Lumerive',
     retrospective: false,
     changes: [
       'Une cote récupérée dans une autre langue pour la même impression est enregistrée et la collection se rafraîchit automatiquement.',
@@ -29,7 +80,7 @@ export const releases = [
   },
   {
     version: '1.11.3',
-    title: 'Les Archives en détail',
+    title: 'Les Trésors de Lumerive',
     retrospective: false,
     changes: [
       'La fiche rétablit les cotes Scryfall manquantes de l’impression exacte dans le catalogue local.',
@@ -38,7 +89,7 @@ export const releases = [
   },
   {
     version: '1.11.2',
-    title: 'Les Archives en détail',
+    title: 'Les Trésors de Lumerive',
     retrospective: false,
     changes: [
       'Les collections distinguent les cartes sans prix des exemplaires estimés à 0 €. La fiche affiche le prix retenu par exemplaire et les cotes Scryfall de la bonne impression.',
@@ -46,7 +97,7 @@ export const releases = [
   },
   {
     version: '1.11.1',
-    title: 'Les Archives en détail',
+    title: 'Les Trésors de Lumerive',
     retrospective: false,
     changes: [
       'Les classements par valeur cumulée et par utilisation dans les decks ont été retirés pour alléger le chargement des statistiques.',
@@ -54,7 +105,7 @@ export const releases = [
   },
   {
     version: '1.11.0',
-    title: 'Les Archives en détail',
+    title: 'Les Trésors de Lumerive',
     retrospective: false,
     changes: [
       'Le classement par valeur cumulée affiche la quantité détenue, le prix unitaire et la valeur totale par impression, langue et finition.',
@@ -63,7 +114,7 @@ export const releases = [
   },
   {
     version: '1.10.0',
-    title: 'Les Archives en détail',
+    title: 'Les Souhaits de Valombre',
     retrospective: false,
     changes: [
       'Le classement des prix affiche dix cartes sur deux colonnes lorsque l’écran le permet. Le graphique des éditions montre les neuf premières et les autres éditions.',

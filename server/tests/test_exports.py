@@ -4,7 +4,7 @@ import unittest
 from uuid import uuid4
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
 from app.db import Base,get_db
@@ -41,6 +41,26 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(float(rows[0]['prix_manuel_eur']),0)
         self.assertIn("filename*=UTF-8''",response.headers['content-disposition'])
         self.assertEqual(response.headers['cache-control'],'no-store')
+    def test_collection_exports_rarity_and_original_added_date_with_fallback(self):
+        from datetime import datetime
+        lines = self.db.scalars(select(InventoryLine).where(
+            InventoryLine.space_id == self.space.id
+        ).order_by(InventoryLine.id)).all()
+        imported, local, unknown = lines[:3]
+        imported.source_added_at = datetime(2024, 2, 3, 10, 15, 30)
+        imported.created_at = datetime(2026, 12, 9, 12, 0)
+        local.created_at = datetime(2026, 11, 6, 9, 45)
+        for line in (imported, local):
+            self.db.get(CardPrinting, line.printing_id).rarity = "rare"
+        self.db.commit()
+        rows = {row["scryfall_id"]: row for row in self.rows(
+            self.client.get(f"/export/collections/{self.space.id}.csv")
+        )}
+        self.assertEqual(rows[str(imported.printing_id)]["rarete"], "rare")
+        self.assertEqual(rows[str(imported.printing_id)]["date_ajout"], "2024-02-03T10:15:30")
+        self.assertEqual(rows[str(local.printing_id)]["date_ajout"], "2026-11-06T09:45:00")
+        self.assertEqual(rows[str(unknown.printing_id)]["rarete"], "")
+
     def test_deck_quantities_and_empty(self):
         rows=self.rows(self.client.get(f'/export/decks/{self.deck.id}.csv'))
         self.assertEqual(len(rows),45);self.assertEqual(sum(int(r['quantite']) for r in rows),135)

@@ -94,5 +94,7 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release create "$RELEASE_TAG" --verify-tag --title "GatheringVault $RELEASE_TAG" --notes-file release-notes.md
+            version="${RELEASE_TAG#v}"
+            codename=$(awk -v version="$version" '$1 == "##" && $2 == version {sub(/^## [^ ]+ · /, ""); print; exit}' CHANGELOG.md)
+            gh release create "$RELEASE_TAG" --verify-tag --title "GatheringVault $RELEASE_TAG · $codename" --notes-file release-notes.md
           fi

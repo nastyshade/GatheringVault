@@ -4,15 +4,15 @@ GatheringVault se déploie avec Docker Compose sur un hôte Linux. Les images du
 
 ## Démarrer avec les images
 
-Choisissez une release et récupérez ses sources. L’exemple ci-dessous utilise la version 1.11.6.
+Choisissez une release et récupérez ses sources. L’exemple ci-dessous utilise la version 1.12.3.
 
 ```bash
-git clone --branch v1.11.6 --depth 1 https://github.com/nastyshade/GatheringVault.git
+git clone --branch v1.12.3 --depth 1 https://github.com/nastyshade/GatheringVault.git
 cd GatheringVault
 cp .env.example .env
 ```
 
-Dans `.env`, renseignez `POSTGRES_PASSWORD`, `APP_SECRET` et `ADMIN_PASSWORD`, puis ajoutez `GV_VERSION=1.11.6`. Le guide d’[installation](../README.md#installation) détaille les variables et le premier démarrage. Pour le mot de passe PostgreSQL, une chaîne hexadécimale générée avec `openssl rand -hex 24` évite les caractères réservés dans l’URL de connexion.
+Dans `.env`, renseignez `POSTGRES_PASSWORD`, `APP_SECRET` et `ADMIN_PASSWORD`, puis ajoutez `GV_VERSION=1.12.3`. Le guide d’[installation](../README.md#installation) détaille les variables et le premier démarrage. Pour le mot de passe PostgreSQL, une chaîne hexadécimale générée avec `openssl rand -hex 24` évite les caractères réservés dans l’URL de connexion.
 
 ```bash
 docker compose -f docker-compose.yml -f compose.release.yml pull

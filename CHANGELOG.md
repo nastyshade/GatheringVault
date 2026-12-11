@@ -4,37 +4,64 @@ Ce fichier est généré depuis le journal intégré à GatheringVault.
 
 Cycle actuel · Le Pacte de Clairforge
 
-## 1.11.6 · Les Archives en détail
+## 1.12.3 · Les Sentiers d’Orélys
+
+- La recherche propose un accès direct aux pages, des tris et une fenêtre d’ajout à une collection ou à la liste de souhaits.
+- Le formulaire est aligné et le guide de syntaxe présente les exemples dans des fiches dépliables.
+
+## 1.12.2 · Les Sentiers d’Orélys
+
+- La recherche affiche le nombre total de résultats et de pages, et déplace les emplacements et decks dans les fiches.
+- Le mode local se nomme Collection. Une page dédiée explique la syntaxe depuis le label du champ de recherche.
+
+## 1.12.1 · Les Sentiers d’Orélys
+
+- Les types et sous-types courants sont reconnus en français dans les recherches locales et Scryfall, notamment ondin, elfe et sorcier.
+
+## 1.12.0 · Les Sentiers d’Orélys
+
+- Une page dédiée réunit la recherche dans les collections et decks, le moteur Scryfall et un formulaire avancé.
+- Les résultats Scryfall indiquent les cartes possédées et permettent un ajout fiable depuis une adresse locale en HTTP.
+
+## 1.11.8 · Les Trésors de Lumerive
+
+- Les exports CSV de collection et d’inventaire incluent la rareté et la date d’ajout, en privilégiant la date d’origine importée.
+
+## 1.11.7 · Les Trésors de Lumerive
+
+- Les finitions et les états des cartes sont présentés dans deux graphiques interactifs distincts sur la page Statistiques.
+
+## 1.11.6 · Les Trésors de Lumerive
 
 - Le classement des cartes les plus chères affiche le total des prix unitaires du top 10.
 
-## 1.11.5 · Les Archives en détail
+## 1.11.5 · Les Trésors de Lumerive
 
 - L’actualisation Scryfall complète par lots les cotes manquantes des cartes possédées.
 
-## 1.11.4 · Les Archives en détail
+## 1.11.4 · Les Trésors de Lumerive
 
 - Une cote récupérée dans une autre langue pour la même impression est enregistrée et la collection se rafraîchit automatiquement.
 
-## 1.11.3 · Les Archives en détail
+## 1.11.3 · Les Trésors de Lumerive
 
 - La fiche rétablit les cotes Scryfall manquantes de l’impression exacte dans le catalogue local.
 - Le classement des cartes les plus chères regroupe les impressions de chaque carte et indique le nombre d’exemplaires.
 
-## 1.11.2 · Les Archives en détail
+## 1.11.2 · Les Trésors de Lumerive
 
 - Les collections distinguent les cartes sans prix des exemplaires estimés à 0 €. La fiche affiche le prix retenu par exemplaire et les cotes Scryfall de la bonne impression.
 
-## 1.11.1 · Les Archives en détail
+## 1.11.1 · Les Trésors de Lumerive
 
 - Les classements par valeur cumulée et par utilisation dans les decks ont été retirés pour alléger le chargement des statistiques.
 
-## 1.11.0 · Les Archives en détail
+## 1.11.0 · Les Trésors de Lumerive
 
 - Le classement par valeur cumulée affiche la quantité détenue, le prix unitaire et la valeur totale par impression, langue et finition.
 - Le classement des cartes les plus utilisées compte les exemplaires affectés aux decks, toutes éditions confondues et hors terrains.
 
-## 1.10.0 · Les Archives en détail
+## 1.10.0 · Les Souhaits de Valombre
 
 - Le classement des prix affiche dix cartes sur deux colonnes lorsque l’écran le permet. Le graphique des éditions montre les neuf premières et les autres éditions.
 - Les collections peuvent afficher uniquement les cartes qui ont au moins un exemplaire disponible.

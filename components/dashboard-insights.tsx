@@ -22,14 +22,15 @@ type Insights = {
 const titles = {
   distribution: 'Répartition des exemplaires',
   prices: 'Cartes les plus chères',
-  copies: 'Finitions et états',
+  finishes: 'Finitions',
+  conditions: 'États des cartes',
   languages: 'Langues physiques',
   legendary: 'Cartes légendaires',
   types: 'Types de cartes',
   rarities: 'Raretés',
 };
 type Widget = keyof typeof titles;
-const defaultWidgets: Widget[] = ['distribution', 'languages', 'types', 'rarities', 'legendary', 'copies', 'prices'];
+const defaultWidgets: Widget[] = ['distribution', 'languages', 'types', 'rarities', 'legendary', 'finishes', 'conditions', 'prices'];
 const quantities = new Intl.NumberFormat('fr-FR');
 const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
 
@@ -110,12 +111,15 @@ function languageGroups(rows: Group[]) {
     .map(([label, quantity]) => ({ label, quantity, value: label === 'Français' ? 'fr' : label === 'Anglais' ? 'en' : label }));
 }
 
-function CompositionList({ rows, labels, facet }: { rows: Group[]; labels: Record<string, string>; facet: InventoryFacet }) {
-  const total = rows.reduce((sum, row) => sum + row.quantity, 0);
-  if (!total) return <p>Aucun exemplaire à compter.</p>;
-  return <ul className="collection-tool-results stats-composition-links">{rows.map((row) => (
-    <li key={row.label}><span>{labels[row.label] ?? row.label}</span><strong>{quantities.format(row.quantity)} · {formatShare(row.quantity, total)}</strong><FacetLink facet={facet} value={row.label} label={labels[row.label] ?? row.label} /></li>
-  ))}</ul>;
+function labeledGroups(rows: Group[], labels: Record<string, string>) {
+  return rows.map(({ label, quantity }) => ({ label: labels[label] ?? label, value: label, quantity }));
+}
+
+function savedWidgets(value: unknown): Widget[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .flatMap((key: unknown) => key === 'copies' ? ['finishes', 'conditions'] : [key])
+    .filter((key): key is Widget => defaultWidgets.includes(key as Widget));
 }
 
 function CollectionInsights({ hideValue, username, language }: { hideValue: boolean; username: string; language: 'original' | 'fr' | 'en' }) {
@@ -130,9 +134,9 @@ function CollectionInsights({ hideValue, username, language }: { hideValue: bool
   useEffect(() => {
     try {
       const value = JSON.parse(localStorage.getItem(preference) ?? 'null');
-      const keys = Array.isArray(value?.order) ? value.order.filter((key: unknown) => defaultWidgets.includes(key as Widget)) : [];
+      const keys = savedWidgets(value?.order);
       setOrder([...new Set<Widget>([...keys, ...defaultWidgets])]);
-      setHidden(Array.isArray(value?.hidden) ? value.hidden.filter((key: unknown) => defaultWidgets.includes(key as Widget)) : []);
+      setHidden(savedWidgets(value?.hidden));
     } catch {
       setOrder(defaultWidgets);
       setHidden([]);
@@ -204,10 +208,8 @@ function CollectionInsights({ hideValue, username, language }: { hideValue: bool
             {(data.rarities ?? []).some((row) => row.label === 'Rareté non renseignée') && <p>Une actualisation Scryfall complète les raretés du catalogue.</p>}
             <DistributionChart rows={data.rarities ?? []} palette={rarityPalette} facet="rarity" />
           </>
-          : key === 'copies' ? <div className="statistics-composition">
-            <div><h4>Finitions</h4><CompositionList rows={data.finishes ?? []} labels={finishLabels} facet="finish" /></div>
-            <div><h4>États des cartes</h4><CompositionList rows={data.conditions ?? []} labels={conditionLabels} facet="condition" /></div>
-          </div> : data.highest_prices.length ? <ul className="collection-tool-results insights-prices">
+          : key === 'finishes' ? <DistributionChart rows={labeledGroups(data.finishes ?? [], finishLabels)} facet="finish" />
+          : key === 'conditions' ? <DistributionChart rows={labeledGroups(data.conditions ?? [], conditionLabels)} facet="condition" /> : data.highest_prices.length ? <ul className="collection-tool-results insights-prices">
             {data.highest_prices.map((card, index) => <li key={`${card.id}-${index}`}><button type="button" aria-haspopup="dialog" onClick={() => setActiveCard(card)}>
               <span className="insights-price-art">{card.image_uri ? <img src={card.image_uri} alt="" loading="lazy" /> : <ImageOff aria-hidden="true" />}</span>
               <span><b>{card.name}{card.quantity > 1 && <span className="insights-price-quantity" aria-label={`${card.quantity} exemplaires`}>×{quantities.format(card.quantity)}</span>}</b><small>{card.set_code} · {card.lang.toUpperCase()} · {finishLabels[card.finish] ?? card.finish}</small></span>

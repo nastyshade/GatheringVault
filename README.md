@@ -8,7 +8,7 @@
 
 **Gestionnaire auto-hébergé de collections et de decks Magic: The Gathering**
 
-[![Version](https://img.shields.io/badge/version-1.11.6-d7553d?style=for-the-badge)](lib/releases.ts)
+[![Version](https://img.shields.io/badge/version-1.12.3-d7553d?style=for-the-badge)](lib/releases.ts)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](docker-compose.yml)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](package.json)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](server/requirements.txt)
@@ -78,6 +78,8 @@ Captures de GatheringVault avec des données de démonstration.
 - Vue globale **Toutes les cartes** réunissant l’ensemble des collections.
 - Affichages en liste ou sous forme de classeur.
 - Recherche, filtres par type, sous-type, couleur et valeur de mana.
+- Page de recherche dédiée, mode GatheringVault réunissant collections et decks, mode Scryfall en ligne et formulaire avancé.
+- Filtres locaux de type Scryfall pour les noms, types, couleurs, éditions, raretés, mana et prix, avec groupes OR et exclusions. Le mode Scryfall donne accès à la syntaxe complète.
 - Tri par nom, mana, couleur, type, quantité, prix ou numéro de collection.
 - Défilement progressif pour les bibliothèques volumineuses.
 - Regroupement d’une même carte avec accès aux éditions et variantes physiques possédées.

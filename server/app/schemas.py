@@ -27,7 +27,7 @@ class SpaceOut(SpaceIn):
     total_value: float = 0
     custom_cover_image: str | None = None
 
-class InventoryAdd(BaseModel): operation_id:UUID;printing_id:UUID;space_id:UUID;lang:str=Field(min_length=2,max_length=8);finish:str=Field(pattern="^(normal|foil)$");quantity:int=Field(default=1,ge=1,le=1000)
+class InventoryAdd(BaseModel): operation_id:UUID;printing_id:UUID;space_id:UUID;lang:str=Field(min_length=2,max_length=8);finish:str=Field(pattern="^(normal|foil|etched)$");quantity:int=Field(default=1,ge=1,le=1000)
 
 BoxColor = Annotated[str, Field(pattern=r"^#[0-9a-fA-F]{6}$")]
 

@@ -25,6 +25,7 @@ from .avatar import router as avatar_router
 from .deck_pricing import line_value, total_value
 from .deck_stock import router as deck_stock_router, stock_map, reserved, resize, add_from_inventory, ensure_all_deck_cards_allocated
 from .library_search import router as library_search_router
+from .search_page import router as search_page_router
 from .locations import router as locations_router
 from .collection_cover import router as collection_cover_router
 from .collection_tools import router as collection_tools_router
@@ -62,6 +63,7 @@ app.include_router(library_sharing_router)
 app.include_router(avatar_router)
 app.include_router(deck_stock_router)
 app.include_router(library_search_router)
+app.include_router(search_page_router)
 app.include_router(locations_router)
 app.include_router(collection_cover_router)
 app.include_router(collection_tools_router)
@@ -287,9 +289,11 @@ def dashboard_snapshot(db, user_id):
 
 
 @app.post("/inventory/add", dependencies=[Depends(require_user)])
-def add_inventory(body: InventoryAdd, db: Session = Depends(get_db)):
+async def add_inventory(body: InventoryAdd, db: Session = Depends(get_db)):
     if not db.get(StorageSpace, body.space_id):
         raise HTTPException(404, "Collection introuvable")
+    from .search_page import ensure_catalog_printing
+    await ensure_catalog_printing(db, body.printing_id)
     accepted = db.execute(
         insert(ScanOperation)
         .values(id=uuid5(db.info["user_id"], str(body.operation_id)))
@@ -604,6 +608,7 @@ def latest_inventory_page(db, query, display_lang, manual, cursor, limit):
 
 @app.get("/export/inventory.csv", dependencies=[Depends(require_user)])
 def export_inventory(db: Session = Depends(get_db)):
+    from .scoped_exports import export_added_at
     import csv
     import io
     from fastapi.responses import StreamingResponse
@@ -618,13 +623,13 @@ def export_inventory(db: Session = Depends(get_db)):
     writer = csv.writer(output)
     writer.writerow(
         ["scryfall_id", "nom", "extension", "numero", "langue",
-         "finition", "quantite", "espace"]
+         "finition", "quantite", "espace", "rarete", "date_ajout"]
     )
     for line, card, space in rows:
         writer.writerow(
             [card.scryfall_id, card.printed_name or card.name, card.set_code,
              card.collector_number, line.lang, line.finish,
-             line.quantity, space.name]
+             line.quantity, space.name, card.rarity, export_added_at(line)]
         )
     response = StreamingResponse(
         iter([output.getvalue()]), media_type="text/csv; charset=utf-8"
@@ -714,7 +719,9 @@ _SCRYFALL_DETAIL_CACHE: dict[str, dict] = {}
 async def card_detail(printing_id: UUID, display_lang: str | None = Query(default=None, pattern="^(fr|en)$"), db: Session = Depends(get_db), user_id: str = Depends(require_user)):
     card = db.get(CardPrinting, printing_id)
     if not card:
-        raise HTTPException(404, "Impression introuvable")
+        from .search_page import ensure_catalog_printing
+        card = await ensure_catalog_printing(db, printing_id)
+        db.commit()
     detail_card = card
     if display_lang == "fr" and card.lang != "fr" and card.oracle_id:
         translated = db.scalar(
@@ -766,6 +773,14 @@ async def card_detail(printing_id: UUID, display_lang: str | None = Query(defaul
                     _SCRYFALL_DETAIL_CACHE[str(detail_card.scryfall_id)] = remote
         except (httpx.HTTPError, ValueError):
             remote = {}
+    deck_query = select(DeckCard, Deck, CardPrinting).join(
+        Deck, DeckCard.deck_id == Deck.id
+    ).join(CardPrinting, DeckCard.printing_id == CardPrinting.scryfall_id)
+    deck_query = deck_query.where(CardPrinting.oracle_id == card.oracle_id) if card.oracle_id else deck_query.where(DeckCard.printing_id == printing_id)
+    deck_locations = [{
+        "id": str(deck.id), "name": deck.name, "quantity": entry.quantity,
+        "set_code": printing.set_code.upper(), "collector_number": printing.collector_number,
+    } for entry, deck, printing in db.execute(deck_query.order_by(Deck.name, DeckCard.id))]
     manual = uses_manual_prices(db, user_id)
     same_printing = (
         detail_card.set_code == card.set_code
@@ -800,6 +815,7 @@ async def card_detail(printing_id: UUID, display_lang: str | None = Query(defaul
             price_recovered = result.rowcount > 0
     return {
         "price_recovered": price_recovered,
+        "decks": deck_locations,
         "id": str(card.scryfall_id), "name": (card.name if display_lang == "en" else detail_card.printed_name or detail_card.name),
         "english_name": card.name, "set_code": card.set_code.upper(),
         "collector_number": card.collector_number, "lang": card.lang,

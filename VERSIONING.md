@@ -6,6 +6,7 @@ La version actuelle est définie dans `package.json`, reprise par le menu avatar
 - Point de départ : 0.0.0. Les étapes 0.0.0 à 0.8.0 sont une reconstruction thématique rétrospective de nos échanges, pas des publications datées ou des tags Git existants.
 - Première version avec un historique explicite : 0.9.0.
 - Cycle 0.x : **Les Brumes d’Aetherive**. Chaque nouveau cycle majeur recevra un nom original évoquant un univers fantastique, sans reprendre les noms des éditions Magic.
+- À partir de 1.9, chaque version mineure X.Y reçoit un nom original distinct. Les correctifs X.Y.Z conservent le nom de leur version mineure. Le cycle majeur reste défini par RELEASE_CYCLE. Le contrôle release:check vérifie cette cohérence.
 - Chaque livraison ajoute son entrée en tête de `lib/releases.ts`, avec les ajouts, corrections et limites réelles. Ne pas présenter les fonctionnalités prévues comme déjà disponibles.
 
 Le scanner reste partiel ; les changements de l’historique décrivent les étapes de travail et non une garantie que tous les essais intermédiaires étaient pleinement opérationnels.
