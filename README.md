@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/nastyshade/GatheringVault/main/public/mascot.png" alt="Mascotte de GatheringVault" width="180">
+<img src="https://github.com/user-attachments/assets/bbe9cd5d-64f1-426d-8caa-2087da87d2fc" alt="Mascotte de GatheringVault" width="180">
 
 <a name="gatheringvault"></a>
 
@@ -17,7 +17,7 @@ Organisez vos cartes physiques, suivez leur valeur, construisez vos decks et par
 
 [ℹ️ Présentation](#présentation) · [🖼️ Showcase](#showcase) · [⭐ Fonctionnalités](#fonctionnalités) · [🏗️ Architecture](#architecture) · [⚙️ Installation](#installation) · [🤝 Contribution](#contribution) · [📖 Wiki](https://github.com/nastyshade/GatheringVault/wiki)
 
-<img src="https://raw.githubusercontent.com/nastyshade/GatheringVault/main/public/readme/tableau-de-bord.jpg" alt="Tableau de bord de GatheringVault avec une bibliothèque de démonstration" width="1000">
+<img src="https://github.com/user-attachments/assets/705366b2-b691-4438-9ce2-b085dbc59b0e" alt="Tableau de bord de GatheringVault avec une bibliothèque de démonstration" width="1000">
 
 </div>
 
@@ -62,11 +62,11 @@ Captures de GatheringVault avec des données de démonstration.
 
 ### 🗂️ Les collections
 
-<img src="https://raw.githubusercontent.com/nastyshade/GatheringVault/main/public/readme/collections.jpg" alt="Les collections de démonstration présentées sous forme de classeurs" width="1000">
+<img src="https://github.com/user-attachments/assets/80fe956b-09c9-48a7-b3d5-1513d4fd8fe3" alt="Les collections de démonstration présentées sous forme de classeurs" width="1000">
 
 ### 🃏 Les decks
 
-<img src="https://raw.githubusercontent.com/nastyshade/GatheringVault/main/public/readme/decks.jpg" alt="Les decks de démonstration présentés dans leurs deckboxes personnalisées" width="1000">
+<img src="https://github.com/user-attachments/assets/22521571-e247-4b17-8936-65aac2b3ff2f" alt="Les decks de démonstration présentés dans leurs deckboxes personnalisées" width="1000">
 
 <a name="fonctionnalités"></a>
 
